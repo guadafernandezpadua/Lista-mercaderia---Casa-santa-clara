@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lista · Casa Florencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F6F2EC;
+  --card:#FFFFFF;
+  --ink:#1A1712;
+  --ink2:#857F75;
+  --ink3:#BEB8AE;
+  --line:rgba(26,23,18,0.09);
+  --line2:rgba(26,23,18,0.055);
+  --hay-bg:#E3F3EA; --hay:#186B34; --hay-b:#88C8A2;
+  --no-bg:#FAEBEB;  --no:#8A1F1F;  --no-b:#D49898;
+  --coto:#2B5D88; --verd:#2A784A; --carn:#882B2B; --diet:#6A4A28;
+  --r:20px; --r-sm:10px;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:30px}
+
+/* ─── HEADER sticky ─── */
+.hdr{background:var(--ink);position:sticky;top:0;z-index:200}
+.hdr-top{padding:22px 20px 14px}
+.hdr-sup{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.28);font-weight:700;margin-bottom:6px}
+.hdr-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:#fff;line-height:1.08;letter-spacing:-.3px}
+.hdr-title em{font-style:italic;color:rgba(255,255,255,.38)}
+.hdr-date{font-size:11px;color:rgba(255,255,255,.25);margin-top:6px}
+.hdr-tabs{display:flex;border-top:1px solid rgba(255,255,255,.1)}
+.htab{flex:1;padding:11px 0;font-size:12px;font-weight:700;text-align:center;letter-spacing:.04em;color:rgba(255,255,255,.35);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.htab.active{color:#fff;border-bottom-color:#fff}
+
+/* ─── VIEWS ─── */
+.view{display:none}
+.view.active{display:block}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 24px}
+
+/* ─── RESET BAR ─── */
+.reset-bar{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.reset-txt strong{color:var(--ink);font-weight:700;display:block;font-size:13px;margin-bottom:1px}
+.reset-txt span{font-size:11px;color:var(--ink2)}
+.btn-reset{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;background:var(--no-bg);color:var(--no);border:1.5px solid var(--no-b);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn-reset:active{background:var(--no);color:#fff}
+
+/* ─── STORE CARD ─── */
+.store{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.s-hdr{padding:16px 18px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:background .12s}
+.s-hdr:active{background:#FAFAF7}
+.s-hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.s-hdr-left{display:flex;align-items:center;gap:11px}
+.s-icon{font-size:24px;line-height:1}
+.s-name{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:400;letter-spacing:-.3px;line-height:1}
+.s-sub{font-size:11px;color:var(--ink3);margin-top:2px}
+.s-right{display:flex;align-items:center;gap:8px}
+.s-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--bg);color:var(--ink2);transition:all .2s}
+.s-pill.complete{background:var(--hay-bg);color:var(--hay)}
+.s-chev{color:var(--ink3);font-size:13px;transition:transform .28s cubic-bezier(.4,0,.2,1);flex-shrink:0}
+.store.open .s-chev{transform:rotate(180deg)}
+.s-bar-track{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:2px;transition:width .4s ease;width:0%}
+
+/* ─── ACCORDION ─── */
+.acc{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.4,0,.2,1)}
+.store.open .acc{max-height:16000px}
+.acc-in{border-top:1px solid var(--line2)}
+
+/* ─── SECTION LABEL ─── */
+.sec-lbl{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding:14px 18px 6px;border-top:1px solid var(--line2);background:var(--bg)}
+.acc-in .sec-lbl:first-child{border-top:none}
+
+/* ─── ITEM ─── */
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 15px 9px 18px;border-bottom:1px solid var(--line2);transition:background .12s}
+.item:last-of-type{border-bottom:none}
+.item-name{font-size:13.5px;color:var(--ink);flex:1;line-height:1.4;transition:all .18s}
+.item.st-hay{background:#FAFDFB}
+.item.st-hay .item-name{color:var(--hay);text-decoration:line-through;text-decoration-color:var(--hay-b)}
+.item.st-no{background:#FFFBFB}
+.item.st-no .item-name{color:var(--no);font-weight:700}
+
+/* ─── HAY / NO HAY ─── */
+.btns{display:flex;gap:5px;flex-shrink:0}
+.tb{font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;border-radius:var(--r-sm);padding:6px 10px;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--ink3);transition:all .13s;-webkit-tap-highlight-color:transparent;white-space:nowrap;line-height:1}
+.tb:active{transform:scale(.87)}
+.tb.on-hay{background:var(--hay-bg);border-color:var(--hay-b);color:var(--hay)}
+.tb.on-no{background:var(--no-bg);border-color:var(--no-b);color:var(--no)}
+
+/* ─── SAVE BTN ─── */
+.s-save-wrap{padding:13px 18px 15px;border-top:1px solid var(--line2)}
+.s-save-btn{width:100%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:6px}
+.s-save-btn:active{background:var(--ink);color:#fff}
+
+/* ─── EXTRAS ─── */
+.extras{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.ex-hdr{padding:16px 18px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.ex-hdr-top{display:flex;align-items:center;justify-content:space-between}
+.ex-acc{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.4,0,.2,1)}
+.ex-acc.xopen{max-height:4000px}
+.ex-body{border-top:1px solid var(--line2);padding:14px 18px}
+.ex-form{display:grid;grid-template-columns:1fr auto auto;gap:7px;margin-bottom:12px}
+.einp{font-family:'Nunito',sans-serif;font-size:13px;color:var(--ink);background:#F2EDE5;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;outline:none;-webkit-appearance:none;transition:border-color .15s}
+.einp:focus{border-color:var(--ink);background:#fff}
+.esel{font-family:'Nunito',sans-serif;font-size:12px;color:var(--ink2);background:#F2EDE5;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 24px 10px 10px;outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23BEB8AE' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center}
+.eadd{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;background:var(--ink);color:#fff;border:none;border-radius:var(--r-sm);padding:10px 13px;cursor:pointer;white-space:nowrap}
+
+/* extra item — solo HAY y borrar */
+.ex-item{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.ex-item:last-child{border-bottom:none}
+.ex-item.st-hay .ex-nm{text-decoration:line-through;color:var(--ink3)}
+.ex-nm{flex:1;font-size:13px;color:var(--ink)}
+.ex-nm-hint{font-size:10px;color:var(--no);font-weight:700;margin-left:4px}
+.ex-store{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:#EEE9E0;color:var(--ink2);white-space:nowrap}
+.ex-del{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:22px;line-height:1;padding:0 3px}
+.ex-del:hover{color:var(--no)}
+.ex-empty{font-size:12px;color:var(--ink3);padding:2px 0}
+
+/* ─── CTA ─── */
+.cta{max-width:520px;margin:0 auto;padding:0 14px 8px}
+.btn-pdf{width:100%;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:#fff;background:var(--ink);border:none;border-radius:14px;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 22px rgba(26,23,18,.2);transition:opacity .15s}
+.btn-pdf:hover{opacity:.88}
+
+/* ─── HISTORIAL ─── */
+.hist-wrap{max-width:520px;margin:0 auto;padding:18px 14px 24px}
+.hist-empty{text-align:center;padding:60px 20px;color:var(--ink3)}
+.hist-empty-icon{font-size:40px;margin-bottom:12px}
+.hist-empty-txt{font-size:14px;line-height:1.6}
+.hist-item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hist-fecha{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--ink)}
+.hist-time{font-size:11px;color:var(--ink3);margin-top:2px}
+.hist-stats{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.hstat{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.hstat-no{background:var(--no-bg);color:var(--no)}
+.hstat-hay{background:var(--hay-bg);color:var(--hay)}
+.hstat-pend{background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
+.hist-dl{background:var(--ink);color:#fff;border:none;border-radius:10px;padding:9px 13px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+
+/* ─── MODAL PDF ─── */
+.modal-bg{position:fixed;inset:0;background:rgba(26,23,18,.55);z-index:400;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:22px 22px 0 0;padding:26px 22px 38px;width:100%;max-width:520px;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);cursor:pointer;margin-bottom:18px;font-weight:600}
+.modal-back:hover{color:var(--ink)}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--ink3);margin-bottom:22px;line-height:1.55}
+.modal-btns{display:flex;flex-direction:column;gap:10px}
+.mbtn{width:100%;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;border:none;border-radius:13px;padding:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s;-webkit-tap-highlight-color:transparent}
+.mbtn:hover{opacity:.9}
+.mbtn-dl{background:var(--ink);color:#fff;box-shadow:0 3px 14px rgba(26,23,18,.2)}
+.mbtn-share{background:var(--hay-bg);color:var(--hay);border:1.5px solid var(--hay-b)}
+.mbtn-cancel{background:transparent;color:var(--ink3);font-size:13px;padding:10px;border:1.5px solid var(--line);border-radius:13px}
+
+/* accent bars */
+#s-coto .s-bar-fill{background:var(--coto)}
+#s-verduleria .s-bar-fill{background:var(--verd)}
+#s-carniceria .s-bar-fill{background:var(--carn)}
+#s-dietetica .s-bar-fill{background:var(--diet)}
+#s-coto .s-name{color:var(--coto)}
+#s-verduleria .s-name{color:var(--verd)}
+#s-carniceria .s-name{color:var(--carn)}
+#s-dietetica .s-name{color:var(--diet)}
+
+/* ─── PRINT STYLES (PDF invisible layer) ─── */
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{
+    position:fixed;top:0;left:0;width:100%;
+    background:#fff;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+
+<!-- Hidden print area -->
+<div id="printArea"></div>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-sup">Mayo 2026 · Casa Florencia</div>
+    <div class="hdr-title">Lista de <em>compras</em></div>
+    <div class="hdr-date" id="hdrDate"></div>
+  </div>
+  <div class="hdr-tabs">
+    <div class="htab active" onclick="setView('lista')">Lista actual</div>
+    <div class="htab" onclick="setView('historial')">Historial</div>
+  </div>
+</div>
+
+<div class="view active" id="view-lista">
+  <div class="wrap">
+    <div class="reset-bar" id="resetBar" style="display:none">
+      <div class="reset-txt">
+        <strong id="resetTitle">Lista en progreso</strong>
+        <span id="resetSub"></span>
+      </div>
+      <button class="btn-reset" onclick="confirmReset()">↺ Reiniciar</button>
+    </div>
+    <div id="mainCards"></div>
+    <div id="extrasWrap"></div>
+  </div>
+  <div class="cta">
+    <button class="btn-pdf" onclick="genPDF()">📋 Generar resumen PDF</button>
+  </div>
+</div>
+
+<div class="view" id="view-historial">
+  <div class="hist-wrap" id="histWrap"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="bgClick(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-back" onclick="closeModal()">← Volver a la lista</div>
+    <div class="modal-title">Resumen listo ✓</div>
+    <div class="modal-sub" id="modalSub">Descargá el PDF a tu dispositivo o compartilo.</div>
+    <div class="modal-btns" id="modalBtns"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════ DATA ══════════ */
+const STORES=[
+  {id:'coto',name:'COTO',sub:'Alacena · Heladera · Limpieza',icon:'🛒',
+   sections:[
+    {label:'Alacena',items:['Pan negro','Galletitas de agua','Cerealitas','Galletitas varias (mamá)','Cápsulas café','Azúcar','Café Arlistan','Leche','Mayonesa','Ketchup','Puré de tomate','Atún','Arvejas','Choclo','Fritolim','Rapiditas','Aceite de oliva','Sal','Aceto','Aceite de girasol','Yerba','Fideos varios','Harina 000']},
+    {label:'Heladera / Freezer',items:['Crema','Finlandia','Queso cremón','Queso en fetas','Jamón en fetas','Manteca','Yogurt griego','Tapa de tarta','Tapa de empanada']},
+    {label:'Limpieza / Perfumería',items:['Jabón para ropa','Suavizante para ropa','Papel higiénico','Rollo de cocina','Lysoform','Poett limpiador piso','Vanish quitamanchas','Bolsas de residuos','Detergente platos','Esponja','Lavandina','Cif multiuso','Paños amarillos multiuso','Bolsas freezer','Bolsas ziploc','Limpia vidrios','Fósforos o encendedor','Cif baño','Shampoo','Crema enjuague','Desodorante','Toallitas','Protectores diarios']}
+  ]},
+  {id:'verduleria',name:'Verdulería',sub:'Fruta y verdura fresca',icon:'🥦',
+   sections:[
+    {label:'Verdura',items:['5 kg de cebolla','4 kg de papa','2 kg de zanahoria','3 kg de zapallito','2 kg de brócoli','5 morrones rojos','5 morrones amarillos o verdes','2 cebollas de verdeo','2 kg de tomate','4 plantas de lechuga','3 paltas (las más blandas)','2 maples de huevo']},
+    {label:'Fruta',items:['2 racimos de banana','2 kg de durazno','2 kg de manzana roja','1 kg de peras']}
+  ]},
+  {id:'carniceria',name:'Carnicería',sub:'Carnes y cortes',icon:'🥩',
+   sections:[{label:'Pedido',items:['Suprema fileteada','Bola de lomo','Cuadril','Roast beef','Picada especial','Milanesa de pollo','Milanesa de carne']}]},
+  {id:'dietetica',name:'Dietética',sub:'Productos saludables',icon:'🌾',
+   sections:[{label:'Pedido',items:['Harina de avena','Avena instantánea','Jual stevia','Pasta de maní','Dátiles','Chocolate amargo','Mix frutos secos','Cereales para mamá']}]}
+];
+
+let ST={}, EX=[], HIST=[], xOpen=false, pendingPdfContent='';
+
+function initST(){
+  ST={};EX=[];
+  STORES.forEach(s=>{
+    ST[s.id]={};
+    s.sections.forEach((sec,si)=>sec.items.forEach((_,ii)=>{ ST[s.id][si+'_'+ii]=null; }));
+  });
+}
+
+/* ══════════ STATS ══════════ */
+function stats(sid){
+  let tot=0,hay=0,no=0;
+  STORES.find(s=>s.id===sid).sections.forEach((sec,si)=>sec.items.forEach((_,ii)=>{
+    tot++;const v=ST[sid][si+'_'+ii];
+    if(v==='hay')hay++;if(v==='no')no++;
+  }));
+  return{tot,hay,no,done:hay+no};
+}
+function globalStats(){
+  let hay=0,no=0,pend=0;
+  STORES.forEach(s=>s.sections.forEach((sec,si)=>sec.items.forEach((_,ii)=>{
+    const v=ST[s.id][si+'_'+ii];
+    if(v==='hay')hay++;else if(v==='no')no++;else pend++;
+  })));
+  EX.forEach(e=>{if(e.v==='hay')hay++;else no++;});
+  return{hay,no,pend};
+}
+
+/* ══════════ TOGGLE ══════════ */
+function tog(e,sid,si,ii,val){
+  e.stopPropagation();
+  const k=si+'_'+ii;
+  ST[sid][k]=ST[sid][k]===val?null:val;
+  document.getElementById('in-'+sid).innerHTML=itemsHTML(sid);
+  refreshBar(sid); save();
+}
+
+function refreshBar(sid){
+  const st=stats(sid);
+  const pct=st.tot?Math.round(st.done/st.tot*100):0;
+  const f=document.getElementById('fill-'+sid);
+  const p=document.getElementById('pill-'+sid);
+  if(f)f.style.width=pct+'%';
+  if(p){p.textContent=st.done+'/'+st.tot;p.className='s-pill'+(st.done===st.tot&&st.tot>0?' complete':'');}
+}
+
+/* ══════════ ITEMS HTML ══════════ */
+function itemsHTML(sid){
+  const s=STORES.find(x=>x.id===sid);
+  return s.sections.map((sec,si)=>
+    `<div class="sec-lbl">${sec.label}</div>`+
+    sec.items.map((nm,ii)=>{
+      const v=ST[sid][si+'_'+ii];
+      return `<div class="item${v==='hay'?' st-hay':v==='no'?' st-no':''}">
+        <span class="item-name">${nm}</span>
+        <div class="btns">
+          <button class="tb${v==='hay'?' on-hay':''}" onclick="tog(event,'${sid}',${si},${ii},'hay')">HAY</button>
+          <button class="tb${v==='no'?' on-no':''}"  onclick="tog(event,'${sid}',${si},${ii},'no')">NO HAY</button>
+        </div>
+      </div>`;
+    }).join('')
+  ).join('')
+  +`<div class="s-save-wrap">
+      <button class="s-save-btn" onclick="saveStore(event,'${sid}')">✓ Listo con ${s.name} — cerrar</button>
+    </div>`;
+}
+
+/* ══════════ STORE OPEN/CLOSE ══════════ */
+function togStore(sid){
+  const el=document.getElementById('s-'+sid);
+  const acc=el.querySelector('.acc');
+  const isOpen=el.classList.contains('open');
+  el.classList.toggle('open',!isOpen);
+  acc.style.maxHeight=isOpen?'0':(acc.scrollHeight+16000)+'px';
+}
+function saveStore(e,sid){
+  e.stopPropagation();
+  const el=document.getElementById('s-'+sid);
+  el.classList.remove('open');
+  el.querySelector('.acc').style.maxHeight='0';
+  save();
+}
+
+/* ══════════ BUILD DOM ══════════ */
+function buildCards(){
+  document.getElementById('mainCards').innerHTML=STORES.map(s=>{
+    const st=stats(s.id);
+    const pct=st.tot?Math.round(st.done/st.tot*100):0;
+    return `<div class="store" id="s-${s.id}">
+      <div class="s-hdr" onclick="togStore('${s.id}')">
+        <div class="s-hdr-top">
+          <div class="s-hdr-left">
+            <span class="s-icon">${s.icon}</span>
+            <div><div class="s-name">${s.name}</div><div class="s-sub">${s.sub}</div></div>
+          </div>
+          <div class="s-right">
+            <span class="s-pill" id="pill-${s.id}">${st.done}/${st.tot}</span>
+            <span class="s-chev">▾</span>
+          </div>
+        </div>
+        <div class="s-bar-track" style="margin-top:9px">
+          <div class="s-bar-fill" id="fill-${s.id}" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <div class="acc"><div class="acc-in" id="in-${s.id}">${itemsHTML(s.id)}</div></div>
+    </div>`;
+  }).join('');
+
+  /* EXTRAS */
+  document.getElementById('extrasWrap').innerHTML=`
+  <div class="extras">
+    <div class="ex-hdr" onclick="togExtras()">
+      <div class="ex-hdr-top">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ink)">✏️ Extras</div>
+          <div style="font-size:11px;color:var(--ink3);margin-top:2px">Productos no listados — anotá lo que falta</div>
+        </div>
+        <span style="color:var(--ink3);font-size:11px;display:inline-block;transition:transform .28s" id="exChev">▾</span>
+      </div>
+    </div>
+    <div class="ex-acc" id="exAcc">
+      <div class="ex-body">
+        <div class="ex-form">
+          <input class="einp" id="einp" type="text" placeholder="ej: escoba, aceite de coco…" onkeydown="if(event.key==='Enter')addEx()"/>
+          <select class="esel" id="esel"><option>COTO</option><option>Verdulería</option><option>Carnicería</option><option>Dietética</option><option>Otro</option></select>
+          <button class="eadd" onclick="addEx()">+ Añadir</button>
+        </div>
+        <div id="exList"><p class="ex-empty">Sin extras aún.</p></div>
+      </div>
+    </div>
+  </div>`;
+  refreshResetBar();
+}
+
+function refreshResetBar(){
+  const gs=globalStats();
+  const touched=gs.hay+gs.no;
+  const bar=document.getElementById('resetBar');
+  if(!bar)return;
+  if(touched>0||EX.length>0){
+    bar.style.display='flex';
+    document.getElementById('resetSub').textContent=`${touched} productos revisados · ${EX.length} extras`;
+  } else bar.style.display='none';
+}
+
+/* ══════════ EXTRAS ══════════ */
+function togExtras(){
+  xOpen=!xOpen;
+  const acc=document.getElementById('exAcc');
+  const chev=document.getElementById('exChev');
+  if(acc){acc.classList.toggle('xopen',xOpen);acc.style.maxHeight=xOpen?(acc.scrollHeight+2000)+'px':'0';}
+  if(chev)chev.style.transform=xOpen?'rotate(180deg)':'';
+}
+function addEx(){
+  const v=document.getElementById('einp').value.trim();
+  const s=document.getElementById('esel').value;
+  if(!v)return;
+  EX.push({desc:v,store:s,v:null}); /* null = no confirmado = todavía falta */
+  document.getElementById('einp').value='';
+  renderEx();
+  const acc=document.getElementById('exAcc');
+  if(acc)setTimeout(()=>acc.style.maxHeight=(acc.scrollHeight+2000)+'px',30);
+  refreshResetBar(); save();
+}
+/* extras: solo toggle HAY (ya comprado) y borrar */
+function togExHay(i,e){
+  e.stopPropagation();
+  EX[i].v=EX[i].v==='hay'?null:'hay';
+  renderEx(); save();
+}
+function delEx(i,e){
+  e.stopPropagation();
+  EX.splice(i,1);
+  renderEx(); refreshResetBar(); save();
+}
+function renderEx(){
+  const list=document.getElementById('exList');
+  if(!list)return;
+  if(!EX.length){list.innerHTML='<p class="ex-empty">Sin extras aún.</p>';return;}
+  list.innerHTML=EX.map((ex,i)=>`
+    <div class="ex-item${ex.v==='hay'?' st-hay':''}">
+      <span class="ex-nm">${ex.desc}${ex.v!=='hay'?'<span class="ex-nm-hint">falta</span>':''}</span>
+      <span class="ex-store">${ex.store}</span>
+      <button class="tb${ex.v==='hay'?' on-hay':''}" style="font-size:11px;padding:5px 9px" onclick="togExHay(${i},event)">HAY</button>
+      <button class="ex-del" onclick="delEx(${i},event)">×</button>
+    </div>`).join('');
+}
+
+/* ══════════ RESET ══════════ */
+function confirmReset(){
+  if(!confirm('¿Reiniciar la lista actual?\nBorra todos los HAY/NO HAY y los extras.\nEl historial no se toca.'))return;
+  initST(); buildCards(); renderEx(); STORES.forEach(s=>refreshBar(s.id)); save();
+}
+
+/* ══════════ VIEWS ══════════ */
+function setView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.htab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.htab')[v==='lista'?0:1].classList.add('active');
+  if(v==='historial')renderHist();
+}
+
+/* ══════════ HISTORIAL ══════════ */
+function renderHist(){
+  const wrap=document.getElementById('histWrap');
+  if(!HIST.length){
+    wrap.innerHTML=`<div class="hist-empty"><div class="hist-empty-icon">📋</div><div class="hist-empty-txt">Todavía no generaste ningún resumen.<br>Las listas van a aparecer acá.</div></div>`;
+    return;
+  }
+  wrap.innerHTML=[...HIST].reverse().map((h,ri)=>{
+    const i=HIST.length-1-ri;
+    return `<div class="hist-item">
+      <div>
+        <div class="hist-fecha">${h.fecha}</div>
+        <div class="hist-time">${h.hora}</div>
+        <div class="hist-stats">
+          <span class="hstat hstat-no">✗ ${h.stats.no} falta</span>
+          <span class="hstat hstat-hay">✓ ${h.stats.hay} hay</span>
+          ${h.stats.pend>0?`<span class="hstat hstat-pend">· ${h.stats.pend} sin revisar</span>`:''}
+        </div>
+      </div>
+      <button class="hist-dl" onclick="reprint(${i})">📄 PDF</button>
+    </div>`;
+  }).join('');
+}
+function reprint(i){
+  const h=HIST[i];if(!h||!h.pdfContent)return;
+  doPrint(h.pdfContent);
+}
+
+/* ══════════ PDF BUILD ══════════ */
+const PC={coto:{a:'#2B5D88',l:'#EEF4FB'},verduleria:{a:'#2A784A',l:'#EBF6EF'},carniceria:{a:'#882B2B',l:'#FAEEEE'},dietetica:{a:'#6A4A28',l:'#F7F0E8'}};
+
+function buildPDFContent(){
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const gs=globalStats();
+  let blocks='';
+
+  STORES.forEach(s=>{
+    const c=PC[s.id]||{a:'#444',l:'#f5f5f5'};
+    const st=stats(s.id);
+    const noArr=[],hayArr=[],pendArr=[];
+    s.sections.forEach((sec,si)=>sec.items.forEach((item,ii)=>{
+      const v=ST[s.id][si+'_'+ii];
+      const o={item,sec:sec.label};
+      if(v==='no')noArr.push(o);else if(v==='hay')hayArr.push(o);else pendArr.push(o);
+    }));
+    const faltaAll=[...noArr,...pendArr];
+    const maxR=Math.max(faltaAll.length,hayArr.length);
+    let rows='';
+    for(let r=0;r<maxR;r++){
+      const f=faltaAll[r]||null,h=hayArr[r]||null;
+      const isNo=f&&noArr.includes(f);
+      rows+=`<tr><td style="padding:6px 10px;font-size:12px;${isNo?'color:#8A1F1F;font-weight:700':'color:#3A3530'};border-bottom:1px solid #EFE9DF;width:50%;vertical-align:top">${f?(isNo?'✗ ':'· ')+f.item:''}</td><td style="padding:6px 10px;font-size:12px;color:#186B34;border-bottom:1px solid #EFE9DF;width:50%;vertical-align:top">${h?'✓ '+h.item:''}</td></tr>`;
+    }
+    if(!maxR)rows=`<tr><td colspan="2" style="padding:8px 10px;font-size:12px;color:#C0B8AE;font-style:italic">Sin revisar</td></tr>`;
+    blocks+=`<div style="break-inside:avoid;margin-bottom:18px;border-radius:14px;border:1px solid #E8E2D8;overflow:hidden"><div style="background:${c.a};padding:13px 18px;display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${s.icon}</span><div><div style="font-family:Georgia,serif;font-size:18px;color:#fff">${s.name}</div><div style="font-size:10px;color:rgba(255,255,255,.5)">${s.sub}</div></div></div><div style="text-align:right"><div style="font-size:10px;color:rgba(255,255,255,.4)">revisados</div><div style="font-size:18px;font-weight:300;color:#fff">${st.done}/${st.tot}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;background:${c.l}"><div style="padding:6px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:${c.a};border-right:1px solid #E8E2D8">✗ Falta / Sin revisar (${faltaAll.length})</div><div style="padding:6px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#186B34">✓ Ya hay (${hayArr.length})</div></div><table style="width:100%;border-collapse:collapse;background:#fff">${rows}</table></div>`;
+  });
+
+  if(EX.length){
+    const ef=EX.filter(e=>e.v!=='hay'),eh=EX.filter(e=>e.v==='hay');
+    const mx=Math.max(ef.length,eh.length);let er='';
+    for(let r=0;r<mx;r++){const f=ef[r]||null,h=eh[r]||null;er+=`<tr><td style="padding:6px 10px;font-size:12px;color:#3A3530;border-bottom:1px solid #EFE9DF;width:50%;vertical-align:top">${f?'✗ '+f.desc+' ('+f.store+')':''}</td><td style="padding:6px 10px;font-size:12px;color:#186B34;border-bottom:1px solid #EFE9DF;width:50%;vertical-align:top">${h?'✓ '+h.desc+' ('+h.store+')':''}</td></tr>`;}
+    blocks+=`<div style="break-inside:avoid;margin-bottom:18px;border-radius:14px;border:1.5px dashed #D8D0C4;overflow:hidden"><div style="background:#F4F0E8;padding:13px 18px"><div style="font-family:Georgia,serif;font-size:18px;color:#1A1712">✏️ Extras</div></div><div style="display:grid;grid-template-columns:1fr 1fr;background:#FAF7F2"><div style="padding:6px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6A4A28;border-right:1px solid #E8E2D8">✗ Falta (${ef.length})</div><div style="padding:6px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#186B34">✓ Ya hay (${eh.length})</div></div><table style="width:100%;border-collapse:collapse;background:#fff">${er}</table></div>`;
+  }
+
+  const cover=`<div style="background:#1A1712;border-radius:20px;padding:32px 28px 26px;margin-bottom:18px;position:relative;overflow:hidden"><div style="position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.03)"></div><div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.25);font-weight:700;margin-bottom:7px">Mayo 2026</div><div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:#fff;line-height:1;letter-spacing:-.5px">Casa<br>Florencia</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:rgba(255,255,255,.35);margin-bottom:22px">lista de compras</div><div style="display:flex;gap:9px;flex-wrap:wrap"><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:11px 16px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:3px">Para pedir</div><div style="font-size:28px;font-weight:300;color:#fff;line-height:1">${gs.no}</div></div><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:11px 16px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:3px">Ya hay</div><div style="font-size:28px;font-weight:300;color:#fff;line-height:1">${gs.hay}</div></div><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:11px 16px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:3px">Sin revisar</div><div style="font-size:28px;font-weight:300;color:#fff;line-height:1">${gs.pend}</div></div></div><div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.2)">${cap(dateStr)}</div></div>`;
+  const legend=`<div style="display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#857F75;background:#fff;border:1px solid #E8E2D8;border-radius:7px;padding:4px 10px"><span style="color:#8A1F1F;font-weight:800">✗</span> No hay → pedir</div><div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#857F75;background:#fff;border:1px solid #E8E2D8;border-radius:7px;padding:4px 10px">· Sin revisar</div><div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#186B34;background:#E3F3EA;border:1px solid #88C8A2;border-radius:7px;padding:4px 10px"><span style="font-weight:800">✓</span> Ya hay</div></div>`;
+
+  return `<style>@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Nunito:wght@400;600;700&display=swap');*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Nunito',sans-serif;background:#F6F2EC;-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{@page{margin:1cm;size:A4}}</style><div style="max-width:640px;margin:0 auto;padding:20px 16px 40px">${cover}${legend}${blocks}<div style="text-align:center;padding-top:6px;font-size:10px;color:#C0B8AE">Lista de compras · Casa Florencia · ${now.toLocaleDateString('es-AR')}</div></div>`;
+}
+
+/* ══════════ PRINT = PDF ══════════ */
+function doPrint(content){
+  const area=document.getElementById('printArea');
+  area.innerHTML=content;
+  area.style.display='block';
+  setTimeout(()=>{
+    window.print();
+    setTimeout(()=>{
+      area.style.display='none';
+      area.innerHTML='';
+    },1000);
+  },300);
+}
+
+/* ══════════ GEN PDF ══════════ */
+function genPDF(){
+  save();
+  const content=buildPDFContent();
+  const now=new Date();
+  const gs=globalStats();
+  pendingPdfContent=content;
+
+  HIST.push({
+    fecha:now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}),
+    hora:now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),
+    iso:now.toISOString(), stats:gs, pdfContent:content
+  });
+  saveAll();
+
+  /* build modal buttons */
+  const btns=document.getElementById('modalBtns');
+  const canShare=!!navigator.share;
+  let html=`<button class="mbtn mbtn-dl" onclick="doPrintAndClose()">📄 Descargar / Guardar PDF</button>`;
+  if(canShare){
+    html+=`<button class="mbtn mbtn-share" onclick="doShare()">↗ Compartir</button>`;
+  }
+  html+=`<button class="mbtn mbtn-cancel" onclick="closeModal()">Cancelar</button>`;
+  btns.innerHTML=html;
+
+  document.getElementById('modalSub').textContent=canShare
+    ? 'Guardá el PDF o compartilo directamente desde tu dispositivo.'
+    : 'El diálogo de impresión te permite guardar como PDF.';
+
+  document.getElementById('modalBg').classList.add('show');
+}
+
+function doPrintAndClose(){
+  closeModal();
+  setTimeout(()=>doPrint(pendingPdfContent),200);
+}
+
+async function doShare(){
+  closeModal();
+  /* create blob for sharing */
+  const blob=new Blob([`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Lista Casa Florencia</title></head><body>${pendingPdfContent}</body></html>`],{type:'text/html'});
+  const file=new File([blob],'lista-florencia.html',{type:'text/html'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Lista Casa Florencia',text:'Lista de compras'});
+    } else {
+      await navigator.share({title:'Lista Casa Florencia',text:'Lista de compras Casa Florencia'});
+    }
+  }catch(e){
+    if(e.name!=='AbortError') doPrint(pendingPdfContent);
+  }
+}
+
+function closeModal(){document.getElementById('modalBg').classList.remove('show');}
+function bgClick(e){if(e.target===document.getElementById('modalBg'))closeModal();}
+
+/* ══════════ PERSIST ══════════ */
+function save(){try{localStorage.setItem('flor26_state',JSON.stringify({ST,EX}));}catch(e){}}
+function saveAll(){
+  save();
+  try{
+    const histLight=HIST.map(h=>({fecha:h.fecha,hora:h.hora,iso:h.iso,stats:h.stats}));
+    localStorage.setItem('flor26_hist',JSON.stringify(histLight));
+    const pdfs=HIST.slice(-10).map(h=>h.pdfContent||'');
+    localStorage.setItem('flor26_pdfs',JSON.stringify(pdfs));
+  }catch(e){}
+}
+function loadSaved(){
+  try{
+    const raw=localStorage.getItem('flor26_state');
+    if(raw){const d=JSON.parse(raw);if(d.ST)Object.keys(d.ST).forEach(k=>{if(ST[k])Object.assign(ST[k],d.ST[k]);});if(d.EX&&Array.isArray(d.EX)){EX.length=0;d.EX.forEach(e=>EX.push(e));}}
+    const rawH=localStorage.getItem('flor26_hist');
+    const rawP=localStorage.getItem('flor26_pdfs');
+    if(rawH){const hArr=JSON.parse(rawH);const pArr=rawP?JSON.parse(rawP):[];const off=hArr.length-pArr.length;hArr.forEach((h,i)=>HIST.push({...h,pdfContent:pArr[i-off]||''}));}
+  }catch(e){}
+}
+
+/* ══════════ BOOT ══════════ */
+const d=new Date();
+const ds=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('hdrDate').textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
+initST();loadSaved();buildCards();renderEx();STORES.forEach(s=>refreshBar(s.id));refreshResetBar();
+</script>
+</body>
+</html>
